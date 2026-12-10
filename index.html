@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda | SIG Jawa Tengah</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        :root {
+            --peach: #f3d5c9;
+            --peach-light: #fff0e9;
+            --cream: #fffaf3;
+            --green: #285d48;
+            --green-light: #e9f0e7;
+            --text: #46594d;
+            --muted: #78877b;
+        }
+
+        body { background: var(--cream); color: var(--text); }
+
+        .hero {
+            position: relative;
+            min-height: 570px;
+            margin: 18px 20px 0;
+            border-radius: 28px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(90deg,
+                    rgba(255, 247, 237, .98) 0%,
+                    rgba(255, 247, 237, .92) 40%,
+                    rgba(255, 247, 237, .48) 70%,
+                    rgba(255, 247, 237, .12) 100%),
+                url("assets/images/ibubayi.jpg") center 35% / cover no-repeat;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+            padding: 65px 55px;
+        }
+
+        .hero .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: #f5dfd3;
+            color: var(--green);
+            padding: 10px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .hero .dot { width: 8px; height: 8px; background: #d78e7e; border-radius: 50%; }
+
+        .hero h1 {
+            font-size: clamp(38px, 5vw, 59px);
+            line-height: 1.13;
+            letter-spacing: -1.8px;
+            color: var(--green);
+            margin: 0 0 22px;
+            font-weight: 800;
+        }
+
+        .hero h1 em { color: #c67d70; font-style: normal; }
+
+        .hero .lead {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #68766a;
+            max-width: 520px;
+            margin-bottom: 30px;
+        }
+
+        .hero .actions { display: flex; flex-wrap: wrap; gap: 13px; }
+
+        .hero .btn {
+            padding: 15px 24px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .hero .btn-primary {
+            background: var(--green);
+            color: white;
+            box-shadow: 0 8px 20px #285d4830;
+        }
+
+        .hero .btn-primary:hover { background: #174a36; transform: translateY(-3px); }
+
+        .hero .btn-secondary {
+            background: white;
+            color: var(--green);
+            border: 1px solid #e8d8c9;
+        }
+
+        .hero .btn-secondary:hover { background: var(--peach-light); transform: translateY(-3px); }
+
+        .stats {
+            position: relative;
+            z-index: 3;
+            margin: -35px 35px 65px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background: white;
+            padding: 25px;
+            border-radius: 22px;
+            box-shadow: 0 12px 40px #604c3510;
+            gap: 15px;
+        }
+
+        .stat { display: flex; align-items: center; gap: 15px; padding: 12px; border-right: 1px solid #eee8df; }
+        .stat:last-child { border: none; }
+        .stat-icon { width: 50px; height: 50px; flex-shrink: 0; border-radius: 16px; display: grid; place-items: center; background: var(--peach-light); color: #bd7c6d; font-size: 23px; }
+        .stat strong { display: block; font-size: 22px; color: var(--green); }
+        .stat span:last-child { color: #879087; font-size: 12px; }
+
+        .section { padding: 25px 0 65px; }
+
+        .kicker {
+            color: #bd8274;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(27px, 3vw, 36px);
+            line-height: 1.3;
+            color: var(--green);
+            margin-bottom: 15px;
+        }
+
+        .section-desc { color: var(--muted); line-height: 1.9; max-width: 680px; }
+        .section-head { margin-bottom: 32px; }
+
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+        .card {
+            background: white;
+            border: 1px solid #f0e5dc;
+            border-radius: 22px;
+            padding: 27px 23px;
+            text-decoration: none;
+            color: inherit;
+            transition: .3s ease;
+            box-shadow: 0 5px 20px #614b3210;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 30px #614b3220;
+            border-color: #e8b7a7;
+        }
+
+        .card-icon {
+            display: grid;
+            place-items: center;
+            width: 55px;
+            height: 55px;
+            background: var(--peach-light);
+            color: #bd8170;
+            border-radius: 17px;
+            font-size: 26px;
+            margin-bottom: 22px;
+        }
+
+        .card h3 { color: var(--green); font-size: 17px; margin-bottom: 12px; }
+        .card p { color: var(--muted); font-size: 13px; line-height: 1.8; min-height: 70px; }
+        .card-link { display: inline-block; color: #bd8170; font-size: 13px; font-weight: 700; margin-top: 15px; }
+
+        .conclusion {
+            background: linear-gradient(120deg, #f7dfd3, #fff0e7);
+            border: 1px solid #f0ded3;
+            border-radius: 28px;
+            padding: 45px;
+            margin-bottom: 70px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .conclusion::after {
+            content: "👶";
+            position: absolute;
+            right: 35px;
+            bottom: -25px;
+            font-size: 145px;
+            opacity: .12;
+            transform: rotate(-10deg);
+        }
+
+        .conclusion-content { position: relative; z-index: 1; max-width: 760px; }
+        .conclusion p:not(.kicker) { color: #667368; line-height: 1.9; margin-bottom: 20px; }
+
+        .conclusion .btn {
+            display: inline-block;
+            padding: 14px 23px;
+            border-radius: 30px;
+            background: var(--green);
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            transition: .3s;
+            margin-top: 5px;
+        }
+
+        .conclusion .btn:hover { background: #174a36; transform: translateY(-3px); }
+
+        @media(max-width: 900px) {
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .stat:nth-child(2) { border-right: none; }
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .hero { background-position: 58% center; }
+        }
+
+        @media(max-width: 600px) {
+            .hero {
+                margin: 10px;
+                min-height: 570px;
+                background:
+                    linear-gradient(90deg, rgba(255,245,229,.94), rgba(255,245,229,.72)),
+                    url("assets/images/ibubayi.jpg") center / cover no-repeat;
+            }
+            .hero-content { padding: 35px 23px; }
+            .hero h1 { font-size: 37px; }
+            .stats { margin: 15px 10px 40px; padding: 12px; gap: 5px; }
+            .stat { border: none; padding: 10px 5px; gap: 8px; }
+            .stat-icon { width: 38px; height: 38px; font-size: 18px; }
+            .stat strong { font-size: 17px; }
+            .stat span:last-child { font-size: 10px; }
+            .grid-4 { grid-template-columns: 1fr; }
+            .conclusion { padding: 28px 23px; }
+            .conclusion::after { font-size: 95px; right: 12px; }
+            .section { padding-left: 10px; padding-right: 10px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="site-nav"></div>
+
+<header class="hero">
+    <div class="container hero-content">
+        <span class="eyebrow">
+            <span class="dot"></span>
+            Sistem Informasi Geografis · Jawa Tengah
+        </span>
+
+        <h1>
+            Memahami Persebaran
+            <em>TFR</em> dan Jumlah Ibu Hamil
+        </h1>
+
+        <p class="lead">
+            Jelajahi kondisi demografi 35 kabupaten/kota di
+            Provinsi Jawa Tengah melalui visualisasi peta,
+            data statistik, dan analisis spasial tahun 2024–2025.
+        </p>
+
+        <div class="actions">
+            <a class="btn btn-primary" href="peta.html">Jelajahi Peta →</a>
+            <a class="btn btn-secondary" href="latar-belakang.html">Tentang Penelitian</a>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="stats">
+        <div class="stat">
+            <span class="stat-icon">⌖</span>
+            <div><strong>35</strong><span>Kabupaten/Kota</span></div>
+        </div>
+        <div class="stat">
+            <span class="stat-icon">◷</span>
+            <div><strong>2024–2025</strong><span>Periode Penelitian</span></div>
+        </div>
+        <div class="stat">
+            <span class="stat-icon">▤</span>
+            <div><strong>2 Variabel</strong><span>TFR &amp; Jumlah Ibu Hamil</span></div>
+        </div>
+        <div class="stat">
+            <span class="stat-icon">⌘</span>
+            <div><strong>SIG</strong><span>Analisis Spasial</span></div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-head">
+            <p class="kicker">Selamat Datang</p>
+            <h2 class="section-title">Mengenal Kondisi Demografi Jawa Tengah</h2>
+            <p class="section-desc">
+                Website ini menyajikan informasi mengenai persebaran
+                Total Fertility Rate (TFR) dan jumlah ibu hamil
+                di 35 kabupaten/kota Provinsi Jawa Tengah. Melalui
+                Sistem Informasi Geografis, perbedaan karakteristik
+                setiap wilayah dapat diamati dengan lebih mudah.
+            </p>
+        </div>
+
+        <div class="grid-4">
+            <a class="card" href="latar-belakang.html">
+                <span class="card-icon">📖</span>
+                <h3>Latar Belakang</h3>
+                <p>Kenali latar belakang dan tujuan penelitian mengenai kondisi demografi di Jawa Tengah.</p>
+                <span class="card-link">Baca selengkapnya →</span>
+            </a>
+
+            <a class="card" href="data.html">
+                <span class="card-icon">📊</span>
+                <h3>Data Penelitian</h3>
+                <p>Lihat data TFR dan jumlah ibu hamil tahun 2024 dan 2025 untuk 35 kabupaten/kota.</p>
+                <span class="card-link">Jelajahi data →</span>
+            </a>
+
+            <a class="card" href="peta.html">
+                <span class="card-icon">🗺️</span>
+                <h3>Peta Persebaran</h3>
+                <p>Amati persebaran TFR dan jumlah ibu hamil melalui peta tematik interaktif.</p>
+                <span class="card-link">Lihat peta →</span>
+            </a>
+
+            <a class="card" href="analisis.html">
+                <span class="card-icon">📈</span>
+                <h3>Hasil Analisis</h3>
+                <p>Bandingkan nilai antarwilayah dan pelajari hubungan kedua variabel.</p>
+                <span class="card-link">Lihat analisis →</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="conclusion">
+        <div class="conclusion-content">
+            <p class="kicker">Kesimpulan Penelitian</p>
+
+            <h2 class="section-title">
+                Setiap Wilayah Memiliki Karakteristik Demografi yang Berbeda
+            </h2>
+
+            <p>
+                Berdasarkan data tahun 2024–2025, persebaran
+                Total Fertility Rate (TFR) dan jumlah ibu hamil
+                di Provinsi Jawa Tengah menunjukkan variasi antarkabupaten/kota.
+                TFR dan jumlah ibu hamil mengukur aspek yang berbeda:
+                TFR merupakan ukuran fertilitas yang distandarkan,
+                sedangkan jumlah ibu hamil merupakan angka absolut
+                berbasis proyeksi penduduk.
+            </p>
+
+            <p>
+                Korelasi TFR dan jumlah ibu hamil bersifat positif
+                lemah dan tidak signifikan. Pada 2024 nilai Pearson
+                r = 0,33 (p = 0,053), sedangkan pada 2025 r = 0,30
+                (p = 0,081). Artinya, TFR tidak secara langsung
+                menggambarkan besarnya jumlah ibu hamil di suatu wilayah.
+            </p>
+
+            <a class="btn" href="analisis.html">Lihat Hasil Analisis →</a>
+        </div>
+    </section>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>

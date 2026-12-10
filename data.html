@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Penelitian | SIG Jawa Tengah</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="site-nav"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow"><span class="dot"></span>Data statistik</span>
+    <h1>Data TFR dan Jumlah Ibu Hamil</h1>
+    <p class="lead">
+      Tabel berikut memuat 35 kabupaten/kota di Provinsi Jawa Tengah.
+      Pilih tahun untuk mengganti nilai TFR dan jumlah ibu hamil
+      yang ditampilkan.
+    </p>
+  </div>
+</section>
+
+<main class="container">
+
+  <section class="section">
+    <div class="toolbar">
+      <input id="search-data" type="search" placeholder="Cari kabupaten/kota...">
+      <select id="year-data">
+        <option value="2024">Data tahun 2024</option>
+        <option value="2025">Data tahun 2025</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table id="data-table">
+        <thead>
+          <tr>
+            <th>Kode</th>
+            <th>Kabupaten/Kota</th>
+            <th>Jenis</th>
+            <th>TFR (anak/perempuan)</th>
+            <th>Jumlah Ibu Hamil (jiwa)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <p class="source">
+      Sumber: BPS untuk TFR; Kementerian Kesehatan RI untuk jumlah ibu hamil.
+      Jumlah ibu hamil merupakan angka sasaran berbasis proyeksi penduduk,
+      bukan jumlah kehamilan aktual.
+    </p>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="three-col">
+      <div class="panel">
+        <span class="badge">Total Ibu Hamil 2024</span>
+        <p class="metric">614.681</p>
+        <p class="muted">Total 35 kabupaten/kota tahun 2024.</p>
+      </div>
+      <div class="panel">
+        <span class="badge">Total Ibu Hamil 2025</span>
+        <p class="metric">610.496</p>
+        <p class="muted">Total 35 kabupaten/kota tahun 2025.</p>
+      </div>
+      <div class="panel">
+        <span class="badge">TFR 2025</span>
+        <p class="metric">2,21</p>
+        <p class="muted">Kabupaten Wonosobo, tertinggi pada data 2025.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>
