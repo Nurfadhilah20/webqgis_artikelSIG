@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metodologi | SIG Jawa Tengah</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="site-nav"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow"><span class="dot"></span>Metode penelitian</span>
+    <h1>Bagaimana analisis dilakukan?</h1>
+    <p class="lead">
+      Penelitian menggunakan pendekatan kuantitatif deskriptif
+      dengan analisis spasial berbasis Sistem Informasi Geografis (SIG).
+    </p>
+  </div>
+</section>
+
+<main class="container">
+
+  <section class="section">
+    <div class="steps">
+      <article class="step">
+        <h3>Pengumpulan data</h3>
+        <p>Mengumpulkan data TFR, jumlah ibu hamil, dan batas administrasi 35 kabupaten/kota di Jawa Tengah.</p>
+      </article>
+      <article class="step">
+        <h3>Persiapan data</h3>
+        <p>Menyeragamkan nama wilayah, memeriksa kelengkapan 35 kabupaten/kota, serta menyelaraskan tahun dan satuan data.</p>
+      </article>
+      <article class="step">
+        <h3>Pengolahan di QGIS</h3>
+        <p>Melakukan join data atribut ke layer administrasi dan menyiapkan simbologi peta koroplet.</p>
+      </article>
+      <article class="step">
+        <h3>Pemetaan tematik</h3>
+        <p>Membuat peta koroplet TFR dan jumlah ibu hamil untuk tahun 2024 dan 2025 dengan batas kelas yang sama antartahun.</p>
+      </article>
+      <article class="step">
+        <h3>Analisis hubungan</h3>
+        <p>Menghitung korelasi Pearson dan Spearman untuk melihat arah dan kekuatan hubungan TFR dengan jumlah ibu hamil.</p>
+      </article>
+      <article class="step">
+        <h3>Interpretasi</h3>
+        <p>Membandingkan pola peta, tabel, dan diagram serta menyusun kesimpulan berdasarkan hasil analisis.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="panel">
+      <h2>Teknik analisis</h2>
+      <ul>
+        <li><strong>Analisis deskriptif:</strong> membandingkan nilai TFR dan jumlah ibu hamil antardaerah.</li>
+        <li><strong>Analisis spasial:</strong> memvisualisasikan distribusi indikator melalui peta koroplet.</li>
+        <li><strong>Analisis korelasi:</strong> menggunakan Pearson dan Spearman untuk mengukur arah dan kekuatan hubungan.</li>
+        <li><strong>Klasifikasi kelas tetap:</strong> TFR Rendah (&lt; 2,00); Sedang (2,00–2,10); Tinggi (≥ 2,11). Jumlah ibu hamil Rendah (&lt; 14.000); Sedang (14.000–19.499); Tinggi (≥ 19.500).</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>

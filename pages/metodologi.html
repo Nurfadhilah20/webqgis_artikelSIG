@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metodologi — SIG TFR Jateng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=3">
+  <link rel="stylesheet" href="../assets/css/style.css?v=3">
+</head>
+<body data-root=".." data-page="metodologi">
+  <header class="site-header" id="site-header"></header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <span class="eyebrow">Alur Kerja Penelitian</span>
+        <h1>Metodologi</h1>
+        <p>Tahapan pengumpulan data, harmonisasi atribut, klasifikasi kelas tetap, analisis korelasi, serta visualisasi WebGIS.</p>
+      </div>
+
+      <section class="section" style="margin-top:0;">
+        <h2>Diagram Alur Pengolahan</h2>
+        <div class="flow">
+          <div class="flow-step">
+            <div class="step-num">TAHAP 01</div>
+            <h3>Pengumpulan Data</h3>
+            <p style="font-size:0.86rem;margin:0;">Data TFR &amp; ibu hamil 35 kab/kota tahun 2024–2025 beserta batas administrasi GeoJSON.</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">TAHAP 02</div>
+            <h3>Validasi &amp; Join</h3>
+            <p style="font-size:0.86rem;margin:0;">Penyelarasan ejaan nama wilayah (<code>WADMKK</code>) dan konversi CRS ke <code>EPSG:4326</code>.</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">TAHAP 03</div>
+            <h3>Klasifikasi</h3>
+            <p style="font-size:0.86rem;margin:0;">Pembagian 3 kelas tetap berbasis persentil ke-33 dan ke-67 gabungan 2024–2025.</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">TAHAP 04</div>
+            <h3>Analisis Statistik</h3>
+            <p style="font-size:0.86rem;margin:0;">Statistik deskriptif, korelasi Pearson &amp; Spearman, serta tabulasi silang 3&times;3.</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">TAHAP 05</div>
+            <h3>WebGIS Statis</h3>
+            <p style="font-size:0.86rem;margin:0;">Rendering choropleth Leaflet.js ramah buta warna (<code>YlGnBu</code> &amp; <code>YlOrRd</code>).</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section prose">
+        <h2>Aturan Klasifikasi Kelas</h2>
+        <div class="formula-box">
+          TFR (anak/wanita): Rendah &lt; 2,00 | Sedang 2,00–2,10 | Tinggi &ge; 2,11<br>
+          Ibu Hamil (jiwa):  Rendah &lt; 14.000 | Sedang 14.000–19.499 | Tinggi &ge; 19.500
+        </div>
+
+        <h2>Keterbatasan Penelitian</h2>
+        <ul>
+          <li>Analisis bersifat agregat tingkat kabupaten/kota (35 unit), sehingga belum menangkap variasi spasial di tingkat kecamatan atau desa.</li>
+          <li>Data ibu hamil merupakan data sasaran program kesehatan, bukan data registrasi kehamilan klinis per individu.</li>
+          <li>Korelasi antara TFR dan jumlah ibu hamil menunjukkan hubungan asosiatif deskriptif dan tidak menyatakan hubungan sebab-akibat langsung.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="../assets/js/main.js?v=3"></script>
+</body>
+</html>

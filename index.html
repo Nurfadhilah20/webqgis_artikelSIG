@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIG TFR Jateng — Atlas Demografi Spasial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo-mark.svg">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=3">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+</head>
+<body data-root="." data-page="beranda">
+  <main class="page-main">
+    <section class="hero-atlas">
+      <div class="container">
+        <div class="hero-inner">
+          <span class="eyebrow">Atlas Demografi Spasial &middot; 2024–2025</span>
+          <h1>Analisis Spasial Total Fertility Rate terhadap Jumlah Kehamilan di Provinsi Jawa Tengah Berbasis Sistem Informasi Geografis</h1>
+          <div class="gold-dots" aria-hidden="true"></div>
+          <p class="hero-lead">
+            Eksplorasi sebaran geografis laju fertilitas total (TFR) dan volume absolut ibu hamil di 35 kabupaten/kota Provinsi Jawa Tengah berdasarkan data resmi periode 2024–2025.
+          </p>
+          <div class="btn-group">
+            <a href="pages/peta.html" class="btn btn-primary">Jelajahi Peta Interaktif</a>
+            <a href="pages/data.html" class="btn btn-secondary">Lihat Tabel Data</a>
+          </div>
+        </div>
+      </div>
+      <!-- Subtle Jawa Tengah layered rolling hills silhouette -->
+      <svg class="hero-hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,110 C220,40 420,130 680,82 C940,34 1180,105 1440,68 L1440,160 L0,160 Z" fill="#C9D8CC" fill-opacity="0.45"/>
+        <path d="M0,128 C280,78 520,145 810,102 C1090,62 1280,122 1440,98 L1440,160 L0,160 Z" fill="#B5CBBF" fill-opacity="0.38"/>
+        <path d="M0,142 C320,112 640,152 960,128 C1180,112 1320,138 1440,126 L1440,160 L0,160 Z" fill="#F5F3EB" fill-opacity="0.95"/>
+      </svg>
+    </section>
+
+    <section class="kpi-overlap">
+      <div class="container">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-icon emerald" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/></svg>
+            </span>
+            <div class="kpi-label">Cakupan Wilayah</div>
+            <div class="kpi-value">35</div>
+            <div class="kpi-meta">Kabupaten/Kota Jawa Tengah</div>
+            <svg class="kpi-motif" viewBox="0 0 200 38" preserveAspectRatio="none" aria-hidden="true">
+              <g fill="#1D6B5D" fill-opacity="0.14">
+                <circle cx="18" cy="14" r="2"/><circle cx="38" cy="14" r="2"/><circle cx="58" cy="14" r="2"/><circle cx="78" cy="14" r="2"/>
+                <circle cx="28" cy="26" r="2"/><circle cx="48" cy="26" r="2"/><circle cx="68" cy="26" r="2"/><circle cx="88" cy="26" r="2"/>
+                <circle cx="128" cy="18" r="2"/><circle cx="148" cy="18" r="2"/><circle cx="168" cy="18" r="2"/><circle cx="188" cy="28" r="2"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-icon gold" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </span>
+            <div class="kpi-label">Rata-rata TFR 2025</div>
+            <div class="kpi-value">2,04</div>
+            <div class="kpi-meta">Rentang 1,77–2,21 anak/wanita</div>
+            <svg class="kpi-motif" viewBox="0 0 200 38" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,28 C40,10 80,34 120,16 C160,2 180,26 200,14 L200,38 L0,38 Z" fill="#C2883A" fill-opacity="0.14"/>
+              <path d="M0,28 C40,10 80,34 120,16 C160,2 180,26 200,14" fill="none" stroke="#C2883A" stroke-opacity="0.35" stroke-width="1.5"/>
+            </svg>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-icon sage" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </span>
+            <div class="kpi-label">Total Ibu Hamil 2025</div>
+            <div class="kpi-value">610.496</div>
+            <div class="kpi-meta">Tahun 2024: 614.681 jiwa</div>
+            <svg class="kpi-motif" viewBox="0 0 200 38" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,30 Q50,8 100,24 T200,16 L200,38 L0,38 Z" fill="#16443D" fill-opacity="0.12"/>
+            </svg>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-icon sand" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="17" cy="7" r="2"/><circle cx="16" cy="15" r="1.5"/><circle cx="8" cy="9" r="1.5"/></svg>
+            </span>
+            <div class="kpi-label">Korelasi 2025</div>
+            <div class="kpi-value">r=0,30</div>
+            <div class="kpi-meta">p=0,081 (&rho;=0,28)</div>
+            <svg class="kpi-motif" viewBox="0 0 200 38" preserveAspectRatio="none" aria-hidden="true">
+              <g fill="#7C5A2C" fill-opacity="0.22">
+                <circle cx="24" cy="28" r="2.2"/><circle cx="52" cy="22" r="2.2"/><circle cx="76" cy="26" r="2.2"/>
+                <circle cx="104" cy="18" r="2.2"/><circle cx="132" cy="14" r="2.2"/><circle cx="162" cy="10" r="2.2"/><circle cx="182" cy="16" r="2.2"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Eksplorasi Modul WebGIS</h2>
+            <a href="pages/peta.html" class="link-emerald">Buka Peta &rarr;</a>
+          </div>
+          <div class="module-row">
+            <div>
+              <h3>Peta Tematik Choropleth</h3>
+              <p>Bandingkan lapisan TFR dengan gradasi pink-magenta dan jumlah ibu hamil dengan gradasi kuning-cokelat/merah sesuai proyek QGIS untuk tahun 2024 dan 2025.</p>
+            </div>
+            <a href="pages/peta.html" class="link-emerald">Buka Peta &rarr;</a>
+          </div>
+          <div class="module-row">
+            <div>
+              <h3>Analisis Laju vs Volume</h3>
+              <p>Tinjauan statistik deskriptif, korelasi Pearson dan Spearman, serta tabulasi silang antara intensitas fertilitas dan beban layanan kehamilan.</p>
+            </div>
+            <a href="pages/analisis-peta.html" class="link-emerald">Baca Analisis &rarr;</a>
+          </div>
+          <div class="module-row">
+            <div>
+              <h3>Data Terbuka &amp; Terstruktur</h3>
+              <p>Telusuri, cari, urutkan, dan unduh dataset 35 kabupaten/kota dalam format CSV beserta kamus variabel dan sumber data aslinya.</p>
+            </div>
+            <a href="pages/data.html" class="link-emerald">Akses Data &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="assets/js/main.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Logo SIG TFR Jateng">
+  <circle cx="32" cy="32" r="30" fill="#F5F2E8" stroke="#C2883A" stroke-width="2"/>
+  <circle cx="32" cy="32" r="24" fill="none" stroke="#16443D" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="2.5 3"/>
+  <circle cx="32" cy="13.5" r="2.6" fill="#C2883A"/>
+  <path d="M 28.5 24.5 C 28.5 21.2 16.5 21.2 16.5 26 C 16.5 30.8 28.5 30.8 28.5 35.6 C 28.5 40.4 16.5 40.4 16.5 36.8" fill="none" stroke="#16443D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 33.5 22.4 H 47.5 M 40.5 22.4 V 39.2" fill="none" stroke="#16443D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 16 47.5 Q 24 44.5 32 47 T 48 45.5" fill="none" stroke="#1D6B5D" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

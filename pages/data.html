@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data — SIG TFR Jateng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=3">
+  <link rel="stylesheet" href="../assets/css/style.css?v=3">
+</head>
+<body data-root=".." data-page="data">
+  <header class="site-header" id="site-header"></header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <span class="eyebrow">Dataset Terstruktur</span>
+        <h1>Data TFR &amp; Jumlah Ibu Hamil (2024–2025)</h1>
+        <p>Tabel interaktif berbasis Vanilla JS tanpa pustaka pihak ketiga. Klik judul kolom untuk mengurutkan data.</p>
+      </div>
+
+      <div class="table-controls">
+        <div class="control-group">
+          <input type="search" id="search-input" class="input" placeholder="Cari kabupaten/kota...">
+          <select id="filter-tfr" class="select" aria-label="Filter kategori TFR 2025">
+            <option value="">Semua Kelas TFR</option>
+            <option value="Tinggi">TFR Tinggi</option>
+            <option value="Sedang">TFR Sedang</option>
+            <option value="Rendah">TFR Rendah</option>
+          </select>
+          <select id="filter-hamil" class="select" aria-label="Filter kategori Ibu Hamil 2025">
+            <option value="">Semua Kelas Ibu Hamil</option>
+            <option value="Tinggi">Ibu Hamil Tinggi</option>
+            <option value="Sedang">Ibu Hamil Sedang</option>
+            <option value="Rendah">Ibu Hamil Rendah</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <span id="row-count" style="font-size:0.84rem;color:var(--color-text-muted);"></span>
+          <button type="button" id="download-csv" class="btn btn-primary btn-sm">Unduh CSV</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="sortable num" data-sort="no">No</th>
+              <th class="sortable" data-sort="kab_kota">Kabupaten/Kota</th>
+              <th class="sortable num" data-sort="tfr_2024">TFR 2024</th>
+              <th class="sortable num" data-sort="tfr_2025">TFR 2025</th>
+              <th class="sortable" data-sort="kategori_tfr_2025">Kelas TFR 2025</th>
+              <th class="sortable num" data-sort="ibu_hamil_2024">Ibu Hamil 2024</th>
+              <th class="sortable num" data-sort="ibu_hamil_2025">Ibu Hamil 2025</th>
+              <th class="sortable" data-sort="kategori_hamil_2025">Kelas Hamil 2025</th>
+            </tr>
+          </thead>
+          <tbody id="data-tbody">
+            <tr><td colspan="8">Memuat data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section class="section">
+        <h2>Kamus Variabel &amp; Sumber</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Definisi Variabel</h3>
+            <ul style="margin:0;padding-left:1.2rem;color:var(--color-text-secondary);font-size:0.92rem;">
+              <li><code>tfr_2024</code> / <code>tfr_2025</code>: Total Fertility Rate (rata-rata anak per wanita selama masa reproduksi).</li>
+              <li><code>ibu_hamil_2024</code> / <code>ibu_hamil_2025</code>: Jumlah sasaran ibu hamil (jiwa).</li>
+              <li><code>kategori_tfr_2025</code>: Rendah (<code>&lt; 2,00</code>), Sedang (<code>2,00–2,10</code>), Tinggi (<code>&ge; 2,11</code>).</li>
+              <li><code>kategori_hamil_2025</code>: Rendah (<code>&lt; 14.000</code>), Sedang (<code>14.000–19.499</code>), Tinggi (<code>&ge; 19.500</code>).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Sumber Data</h3>
+            <p style="font-size:0.92rem;margin-bottom:0.5rem;">
+              Tabel 1 artikel SENS 11 (Semarang, 22 Desember 2026). Data ibu hamil 2024 (<strong>614.681 jiwa</strong>) dan 2025 (<strong>610.496 jiwa</strong>) merujuk pada Kemenkes RI, <em>Data Penduduk Sasaran Program Pembangunan Kesehatan 2021–2025</em> (hlm. 535 &amp; 915).
+            </p>
+            <p style="font-size:0.86rem;margin:0;color:var(--color-text-muted);">
+              File web-ready: <code>data/web/dataset.json</code>, <code>data/web/dataset.csv</code>, dan <code>data/web/jateng.geojson</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="../assets/js/main.js?v=3"></script>
+  <script src="../assets/js/data-table.js?v=3"></script>
+</body>
+</html>

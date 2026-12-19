@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Persebaran | SIG Jawa Tengah</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .map-grid { display: flex; flex-direction: column; gap: 35px; width: 100%; }
+
+        .map-card {
+            width: 100%;
+            box-sizing: border-box;
+            background: #fffaf6;
+            border: 1px solid #eeded4;
+            border-radius: 18px;
+            padding: 25px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(100, 70, 55, 0.07);
+        }
+
+        .map-card h3 { color: #53675c; margin: 14px 0 10px; font-size: 21px; }
+        .map-card p { color: #78847a; font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
+
+        .map-frame {
+            width: 100%;
+            height: 450px;
+            border: 1px solid #e9ded7;
+            border-radius: 12px;
+            display: block;
+            background: #f5eee8;
+        }
+
+        .map-badge {
+            display: inline-block;
+            background: #f3e2d9;
+            color: #a66f5d;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .map-note {
+            margin-top: 25px;
+            padding: 22px;
+            border-radius: 14px;
+            background: #edf2eb;
+            color: #53675c;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 900px) {
+            .map-frame { height: 550px; }
+            .map-card { padding: 20px; }
+        }
+
+        @media (max-width: 600px) {
+            .map-frame { height: 450px; }
+            .map-card { padding: 14px; }
+            .map-card h3 { font-size: 18px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="site-nav"></div>
+
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow"><span class="dot"></span>Visualisasi spasial</span>
+        <h1>Peta Tematik Provinsi Jawa Tengah</h1>
+        <p class="lead">
+            Halaman ini menampilkan peta persebaran Total Fertility
+            Rate (TFR) dan jumlah ibu hamil di Provinsi Jawa Tengah
+            tahun 2024–2025. Setiap peta disajikan secara terpisah
+            agar informasi wilayah dan legenda terlihat lebih jelas.
+        </p>
+    </div>
+</section>
+
+<main class="container">
+
+    <section class="section">
+        <div class="section-head">
+            <span class="eyebrow">PETA PERSEBARAN</span>
+            <h2>Visualisasi Peta Tahun 2024–2025</h2>
+            <p>
+                Berikut merupakan empat peta tematik yang menggambarkan
+                persebaran TFR dan jumlah ibu hamil di Provinsi Jawa Tengah.
+            </p>
+        </div>
+
+        <div class="map-grid">
+
+            <!-- TFR 2024 -->
+            <div class="map-card">
+                <span class="map-badge">TAHUN 2024</span>
+                <h3>Peta Persebaran Total Fertility Rate (TFR) Tahun 2024</h3>
+                <p>
+                    Peta ini menggambarkan persebaran nilai TFR pada setiap
+                    kabupaten/kota di Provinsi Jawa Tengah tahun 2024.
+                </p>
+                <iframe class="map-frame" src="tfr_2024/index.html"
+                        title="Peta TFR 2024" loading="lazy"></iframe>
+            </div>
+
+            <!-- TFR 2025 -->
+            <div class="map-card">
+                <span class="map-badge">TAHUN 2025</span>
+                <h3>Peta Persebaran Total Fertility Rate (TFR) Tahun 2025</h3>
+                <p>
+                    Peta ini menggambarkan persebaran nilai TFR pada setiap
+                    kabupaten/kota di Provinsi Jawa Tengah tahun 2025.
+                </p>
+                <iframe class="map-frame" src="tfr_2025/index.html"
+                        title="Peta TFR 2025" loading="lazy"></iframe>
+            </div>
+
+            <!-- Ibu Hamil 2024 -->
+            <div class="map-card">
+                <span class="map-badge">TAHUN 2024</span>
+                <h3>Peta Jumlah Ibu Hamil Tahun 2024</h3>
+                <p>
+                    Peta ini menunjukkan persebaran jumlah ibu hamil pada
+                    setiap kabupaten/kota di Provinsi Jawa Tengah tahun 2024.
+                    Satuan: jiwa.
+                </p>
+                <iframe class="map-frame" src="ibu_hamil_2024/index.html"
+                        title="Peta Jumlah Ibu Hamil 2024" loading="lazy"></iframe>
+            </div>
+
+            <!-- Ibu Hamil 2025 -->
+            <div class="map-card">
+                <span class="map-badge">TAHUN 2025</span>
+                <h3>Peta Jumlah Ibu Hamil Tahun 2025</h3>
+                <p>
+                    Peta ini menunjukkan persebaran jumlah ibu hamil pada
+                    setiap kabupaten/kota di Provinsi Jawa Tengah tahun 2025.
+                    Satuan: jiwa.
+                </p>
+                <iframe class="map-frame" src="ibu_hamil_2025/index.html"
+                        title="Peta Jumlah Ibu Hamil 2025" loading="lazy"></iframe>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="map-note">
+            <strong>Catatan Pembacaan Peta</strong>
+            <p>
+                Setiap peta memiliki legenda yang menunjukkan pengelompokan
+                nilai pada masing-masing wilayah. Warna yang berbeda
+                menggambarkan perbedaan kelas nilai TFR dan jumlah ibu hamil.
+                Perhatikan legenda pada setiap peta sebelum membandingkan
+                hasil antarperiode. Batas kelas dibuat sama untuk kedua tahun
+                agar perubahan warna mencerminkan perubahan nilai, bukan
+                sekadar perubahan posisi relatif.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>

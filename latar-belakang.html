@@ -1,0 +1,376 @@
+ <!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latar Belakang | SIG Jawa Tengah</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+:root {
+    --peach: #f4d5c8;
+    --peach-light: #fff0e8;
+    --cream: #fff9ef;
+    --green: #285d48;
+    --green-soft: #e8eee5;
+    --text: #536457;
+    --accent: #c47e70;
+}
+
+body { background: var(--cream); color: var(--text); }
+
+.intro-hero {
+    margin: 20px;
+    padding: 65px 55px;
+    min-height: 290px;
+    border-radius: 28px;
+    background: linear-gradient(105deg, rgba(255, 239, 226, .97), rgba(248, 218, 205, .88));
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.intro-hero::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 35px solid #ffffff35;
+    border-radius: 50%;
+    right: 45px;
+    top: -100px;
+}
+
+.intro-content { max-width: 750px; position: relative; z-index: 2; }
+
+.intro-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 17px;
+    background: #ffffffa8;
+    border-radius: 30px;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 650;
+    margin-bottom: 22px;
+}
+
+.intro-label span { height: 8px; width: 8px; border-radius: 50%; background: var(--accent); }
+
+.intro-hero h1 {
+    color: var(--green);
+    font-size: clamp(35px, 5vw, 51px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    margin-bottom: 17px;
+}
+
+.intro-hero h1 em { color: var(--accent); font-style: normal; }
+
+.intro-hero p { font-size: 15px; line-height: 1.9; max-width: 620px; color: #68776a; }
+
+.content-area { max-width: 1120px; margin: auto; padding: 35px 25px 80px; }
+
+.section-heading { margin-bottom: 28px; }
+
+.section-heading .small-title,
+.objective-heading .small-title {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.section-heading h2,
+.objective-heading h2 {
+    font-size: 30px;
+    color: var(--green);
+    margin-bottom: 10px;
+}
+
+.section-heading p,
+.objective-heading p { color: #829084; line-height: 1.8; font-size: 14px; }
+
+.background-card {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    gap: 30px;
+    background: white;
+    border: 1px solid #f0e5dc;
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 10px 35px #614b3210;
+    position: relative;
+    overflow: hidden;
+}
+
+.background-text h3 { color: var(--green); font-size: 21px; margin-bottom: 20px; }
+
+.background-text p {
+    font-size: 14px;
+    line-height: 2;
+    color: #69786d;
+    text-align: justify;
+    margin-bottom: 15px;
+}
+
+.background-decoration {
+    background: var(--peach-light);
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 17px;
+    align-self: center;
+}
+
+.marba-image {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 20px #614b3220;
+}
+
+.background-decoration strong { font-size: 17px; color: var(--green); }
+.background-decoration span { font-size: 12px; color: #899487; margin-top: 8px; line-height: 1.6; }
+
+.objective-section { margin-top: 65px; }
+.objective-heading { text-align: center; margin-bottom: 35px; }
+
+.objective-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.objective-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    background: white;
+    padding: 25px;
+    border-radius: 22px;
+    border: 1px solid #f0e5dc;
+    box-shadow: 0 8px 25px #614b320c;
+    transition: .3s;
+}
+
+.objective-card:hover {
+    transform: translateY(-5px);
+    border-color: #e8b9a9;
+    box-shadow: 0 12px 28px #614b3218;
+}
+
+.objective-number {
+    min-width: 48px;
+    height: 48px;
+    background: var(--peach-light);
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.objective-card h3 { color: var(--green); font-size: 16px; margin-bottom: 8px; }
+.objective-card p { color: #788579; font-size: 13px; line-height: 1.8; }
+
+.bottom-note {
+    margin-top: 55px;
+    padding: 28px 35px;
+    border-radius: 22px;
+    background: linear-gradient(110deg, #f7e1d7, #fff0e7);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.note-icon {
+    min-width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    background: #ffffffa8;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    font-size: 23px;
+}
+
+.bottom-note p { font-size: 13px; color: #657467; line-height: 1.8; }
+
+@media(max-width: 750px) {
+    .intro-hero { margin: 10px; padding: 40px 25px; }
+    .intro-hero::after { right: -60px; font-size: 200px; }
+    .background-card { grid-template-columns: 1fr; padding: 25px; }
+    .background-decoration { width: 100%; min-height: 150px; }
+    .marba-image { height: 220px; }
+    .objective-grid { grid-template-columns: 1fr; }
+    .content-area { padding: 25px 15px 55px; }
+    .section-heading h2, .objective-heading h2 { font-size: 25px; }
+    .bottom-note { padding: 23px; align-items: flex-start; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="site-nav"></div>
+
+<header class="intro-hero">
+    <div class="intro-content">
+        <div class="intro-label">
+            <span></span>
+            PENDAHULUAN PENELITIAN
+        </div>
+
+        <h1>
+            Mengenal Persebaran
+            <em>TFR</em> dan Jumlah Ibu Hamil
+        </h1>
+
+        <p>
+            Memahami kondisi demografi Provinsi Jawa Tengah
+            melalui pemetaan Total Fertility Rate (TFR) dan
+            jumlah ibu hamil menggunakan Sistem Informasi
+            Geografis tahun 2024–2025.
+        </p>
+    </div>
+</header>
+
+<main class="content-area">
+
+    <section>
+        <div class="section-heading">
+            <p class="small-title">01 · Pendahuluan</p>
+            <h2>Latar Belakang</h2>
+            <p>
+                Gambaran umum mengenai pentingnya mengkaji
+                TFR dan jumlah ibu hamil di Jawa Tengah.
+            </p>
+        </div>
+
+        <div class="background-card">
+            <div class="background-text">
+                <h3>Mengapa penelitian ini dilakukan?</h3>
+
+                <p>
+                    Fertilitas merupakan komponen demografi yang
+                    berkaitan dengan kelahiran. Total Fertility Rate (TFR)
+                    menggambarkan rata-rata jumlah anak yang dilahirkan
+                    seorang perempuan selama masa reproduksinya berdasarkan
+                    pola fertilitas pada periode tertentu. Sementara itu,
+                    jumlah ibu hamil menunjukkan besarnya kelompok sasaran
+                    program kesehatan di suatu wilayah.
+                </p>
+
+                <p>
+                    Di Provinsi Jawa Tengah, nilai TFR dan jumlah ibu hamil
+                    memiliki variasi antarkabupaten/kota. TFR dan jumlah
+                    ibu hamil tidak mengukur hal yang sama: TFR merupakan
+                    ukuran fertilitas yang distandarkan, sedangkan jumlah
+                    ibu hamil merupakan angka absolut yang juga dipengaruhi
+                    oleh jumlah penduduk dan metode proyeksi. Oleh karena itu,
+                    wilayah dengan TFR tinggi belum tentu memiliki jumlah
+                    ibu hamil paling besar.
+                </p>
+
+                <p>
+                    Sistem Informasi Geografis (SIG) digunakan untuk
+                    menyajikan persebaran kedua indikator tersebut melalui
+                    peta tematik. Dengan pendekatan ini, perbedaan
+                    karakteristik wilayah dapat diamati lebih mudah,
+                    sekaligus membantu memahami hubungan antara TFR dan
+                    jumlah ibu hamil di Provinsi Jawa Tengah tahun 2024–2025.
+                </p>
+            </div>
+
+            <div class="background-decoration">
+                <img
+                    src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Gedung_Marba%2C_2025_%2804%29.jpg/250px-Gedung_Marba%2C_2025_%2804%29.jpg"
+                    alt="Gedung Marba di Kota Semarang"
+                    class="marba-image"
+                    loading="lazy">
+
+                <strong>Gedung Marba</strong>
+                <span>Kota Semarang<br>Jawa Tengah</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="objective-section">
+        <div class="objective-heading">
+            <p class="small-title">02 · Arah Penelitian</p>
+            <h2>Tujuan Penelitian</h2>
+            <p>
+                Penelitian ini dilakukan untuk mengetahui persebaran
+                serta hubungan TFR dan jumlah ibu hamil di Provinsi
+                Jawa Tengah.
+            </p>
+        </div>
+
+        <div class="objective-grid">
+            <article class="objective-card">
+                <div class="objective-number">01</div>
+                <div>
+                    <h3>Persebaran TFR</h3>
+                    <p>Mengetahui dan memetakan persebaran TFR pada kabupaten/kota di Provinsi Jawa Tengah tahun 2024 dan 2025.</p>
+                </div>
+            </article>
+
+            <article class="objective-card">
+                <div class="objective-number">02</div>
+                <div>
+                    <h3>Jumlah Ibu Hamil</h3>
+                    <p>Mengetahui dan memetakan persebaran jumlah ibu hamil pada kabupaten/kota di Provinsi Jawa Tengah tahun 2024 dan 2025.</p>
+                </div>
+            </article>
+
+            <article class="objective-card">
+                <div class="objective-number">03</div>
+                <div>
+                    <h3>Hubungan Antarvariabel</h3>
+                    <p>Menganalisis hubungan antara TFR dan jumlah ibu hamil pada setiap kabupaten/kota.</p>
+                </div>
+            </article>
+
+            <article class="objective-card">
+                <div class="objective-number">04</div>
+                <div>
+                    <h3>Pemanfaatan SIG</h3>
+                    <p>Menyajikan informasi persebaran kedua indikator melalui peta tematik agar perbedaan karakteristik antarwilayah lebih mudah dipahami.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="bottom-note">
+        <div class="note-icon">✦</div>
+        <p>
+            Melalui penelitian ini, diharapkan informasi mengenai
+            persebaran TFR dan jumlah ibu hamil dapat memberikan
+            gambaran kondisi demografi di Provinsi Jawa Tengah
+            secara lebih jelas melalui pendekatan Sistem Informasi
+            Geografis.
+        </p>
+    </section>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>

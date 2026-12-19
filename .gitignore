@@ -1,0 +1,20 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# QGIS temp files
+*.qgs~
+*.qgz~
+*.aux.xml
+*.tmp
+
+# Raw source files (kept local, excluded from GitHub Pages push)
+data/raw/

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peta Interaktif — SIG TFR Jateng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=3">
+  <link rel="stylesheet" href="../assets/css/style.css?v=3">
+  <link rel="stylesheet" href="../assets/css/map-overlay.css?v=3">
+</head>
+<body data-root=".." data-page="peta">
+  <main class="page-main">
+    <section class="page-banner">
+      <div class="container container-map">
+        <span class="eyebrow">WebGIS Choropleth</span>
+        <h1>Peta Persebaran TFR &amp; Jumlah Ibu Hamil</h1>
+        <p>Pilih salah satu dari 4 layer untuk membandingkan distribusi spasial di 35 kabupaten/kota Jawa Tengah. Gunakan kursor untuk tooltip atau klik wilayah untuk rincian.</p>
+      </div>
+    </section>
+
+    <div class="container container-map">
+      <div class="map-shell">
+        <div id="map" aria-label="Peta Choropleth Jawa Tengah"></div>
+
+        <div class="map-overlay map-controls">
+          <span class="map-control-label">Pilih Layer Peta</span>
+          <div class="layer-btn-grid">
+            <button type="button" class="pill-btn" data-layer="tfr_2024">TFR 2024</button>
+            <button type="button" class="pill-btn active" data-layer="tfr_2025">TFR 2025</button>
+            <button type="button" class="pill-btn" data-layer="hamil_2024">Kehamilan 2024</button>
+            <button type="button" class="pill-btn" data-layer="hamil_2025">Kehamilan 2025</button>
+          </div>
+          <span class="map-control-label">Basemap</span>
+          <select id="basemap-select" class="basemap-select" aria-label="Pilih basemap">
+            <option value="carto">CARTO Positron (Terang)</option>
+            <option value="osm">OpenStreetMap Standard</option>
+            <option value="none">Tanpa Basemap (Fokus Poligon)</option>
+          </select>
+          <button type="button" class="pill-btn" id="reset-view" style="width:100%;">Reset Tampilan Jawa Tengah</button>
+        </div>
+
+        <div class="map-overlay map-detail" id="map-detail">
+          <h3>Detail Wilayah</h3>
+          <p style="font-size:0.82rem;margin:0;color:var(--color-text-muted);">
+            Arahkan kursor atau klik salah satu kabupaten/kota di peta.
+          </p>
+        </div>
+
+        <div class="map-overlay map-legend" id="map-legend"></div>
+      </div>
+
+      <p style="margin-top:0.85rem;font-size:0.84rem;color:var(--color-text-muted);">
+        Sumber data atribut: Tabel 1 artikel SENS 11 (2024–2025). Geometri batas administrasi: <code>data/web/jateng.geojson</code> (<code>EPSG:4326</code>).
+      </p>
+    </div>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="../assets/js/main.js?v=3"></script>
+  <script src="../assets/js/map.js?v=3"></script>
+</body>
+</html>

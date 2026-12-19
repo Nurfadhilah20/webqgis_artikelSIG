@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analisis Peta — SIG TFR Jateng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=3">
+  <link rel="stylesheet" href="../assets/css/style.css?v=3">
+</head>
+<body data-root=".." data-page="analisis-peta">
+  <header class="site-header" id="site-header"></header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <span class="eyebrow">Interpretasi Spasial &amp; Statistik</span>
+        <h1>Analisis Peta</h1>
+        <p>Perbandingan antara TFR (laju/rasio kelahiran) dan jumlah ibu hamil (volume absolut) di 35 kabupaten/kota Jawa Tengah tahun 2024–2025.</p>
+      </div>
+
+      <section class="section" style="margin-top:0;">
+        <h2>Statistik Deskriptif (n = 35)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Variabel</th>
+                <th class="num">Rata-rata</th>
+                <th class="num">Median</th>
+                <th class="num">Simpangan Baku</th>
+                <th class="num">Minimum</th>
+                <th class="num">Maksimum</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>TFR 2024</strong> (anak/wanita)</td>
+                <td class="num">2,03</td>
+                <td class="num">2,05</td>
+                <td class="num">0,12</td>
+                <td class="num">1,76</td>
+                <td class="num">2,19</td>
+              </tr>
+              <tr>
+                <td><strong>TFR 2025</strong> (anak/wanita)</td>
+                <td class="num">2,04</td>
+                <td class="num">2,05</td>
+                <td class="num">0,13</td>
+                <td class="num">1,77</td>
+                <td class="num">2,21</td>
+              </tr>
+              <tr>
+                <td><strong>Ibu Hamil 2024</strong> (jiwa)</td>
+                <td class="num">17.562</td>
+                <td class="num">17.481</td>
+                <td class="num">8.157</td>
+                <td class="num">1.726</td>
+                <td class="num">35.423</td>
+              </tr>
+              <tr>
+                <td><strong>Ibu Hamil 2025</strong> (jiwa)</td>
+                <td class="num">17.443</td>
+                <td class="num">17.318</td>
+                <td class="num">8.080</td>
+                <td class="num">1.730</td>
+                <td class="num">35.000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Sebaran TFR vs Ibu Hamil (2025)</h3>
+            <p style="font-size:0.88rem;">Korelasi Pearson <code>r = 0,30</code> (<code>p = 0,081</code>) dan Spearman <code>&rho; = 0,28</code> (<code>p = 0,102</code>).</p>
+            <div class="chart-box">
+              <canvas id="scatter-chart"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <h3>10 Wilayah Ibu Hamil Tertinggi (2025)</h3>
+            <p style="font-size:0.88rem;">Brebes mencatat volume tertinggi (<code>35.000 jiwa</code>), diikuti Cilacap dan Banyumas.</p>
+            <div class="chart-box">
+              <canvas id="top-hamil-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Tabulasi Silang Kelas 2025 (Tabel 3 Artikel)</h2>
+        <p class="prose">Hanya <strong>15 dari 35 wilayah (42,9%)</strong> yang berada pada kelas yang sama antara TFR dan jumlah ibu hamil (6 Tinggi–Tinggi, 5 Sedang–Sedang, 4 Rendah–Rendah).</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kelas TFR \ Kelas Ibu Hamil</th>
+                <th class="num">Tinggi</th>
+                <th class="num">Sedang</th>
+                <th class="num">Rendah</th>
+                <th class="num">Jumlah</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tinggi</strong> (&ge; 2,11)</td>
+                <td class="num">6</td>
+                <td class="num">4</td>
+                <td class="num">2</td>
+                <td class="num"><strong>12</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Sedang</strong> (2,00–2,10)</td>
+                <td class="num">4</td>
+                <td class="num">5</td>
+                <td class="num">4</td>
+                <td class="num"><strong>13</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Rendah</strong> (&lt; 2,00)</td>
+                <td class="num">2</td>
+                <td class="num">4</td>
+                <td class="num">4</td>
+                <td class="num"><strong>10</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Jumlah</strong></td>
+                <td class="num"><strong>12</strong></td>
+                <td class="num"><strong>13</strong></td>
+                <td class="num"><strong>10</strong></td>
+                <td class="num"><strong>35</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" crossorigin=""></script>
+  <script src="../assets/js/main.js?v=3"></script>
+  <script src="../assets/js/analysis.js?v=3"></script>
+</body>
+</html>
